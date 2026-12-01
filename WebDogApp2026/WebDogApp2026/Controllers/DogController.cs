@@ -57,6 +57,7 @@ namespace WebDogApp2026.Controllers
                 Age = item.Age,
                 BreedName = item.Breed.Name,
                 Picture = item.Picture,
+                Description = item.Description,
 
             };
             return View(dog);
@@ -71,6 +72,7 @@ namespace WebDogApp2026.Controllers
                 {
                     Id = c.Id,
                     Name = c.Name,
+                    
 
 
                 }).ToList();
@@ -84,7 +86,7 @@ namespace WebDogApp2026.Controllers
         {
             if (ModelState.IsValid)
             {
-                var createdId = _dogService.Create(dog.Name, dog.Age, dog.BreedId, dog.Picture);
+                var createdId = _dogService.Create(dog.Name, dog.Age, dog.BreedId, dog.Picture, dog.Description);
                 if (createdId)
                 {
                     return RedirectToAction(nameof(Index));
@@ -108,6 +110,7 @@ namespace WebDogApp2026.Controllers
                 Age = item.Age,
                 BreedId = item.BreedId,
                 Picture = item.Picture,
+                Description = item.Description,
             };
             dog.Breeds = _breedService.GetBreeds()
                 .Select(c => new BreedPairViewModel()
@@ -127,7 +130,7 @@ namespace WebDogApp2026.Controllers
         {
             if (ModelState.IsValid)
             {
-                var updated = _dogService.UpdateDog(id, bindingModel.Name, bindingModel.Age, bindingModel.BreedId, bindingModel.Picture);
+                var updated = _dogService.UpdateDog(id, bindingModel.Name, bindingModel.Age, bindingModel.BreedId, bindingModel.Picture, bindingModel.Description);
                 if (updated)
                 {
                     return this.RedirectToAction("Index");
@@ -152,7 +155,8 @@ namespace WebDogApp2026.Controllers
                     Name= item.Name,
                     Age = item.Age,
                     BreedName  =item.Breed.Name,
-                    Picture = item.Picture
+                    Picture = item.Picture,
+                    Description = item.Description
             };
 
             return View(dog);
